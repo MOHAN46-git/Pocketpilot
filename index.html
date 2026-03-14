@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PocketPilot - Smart Expense Manager</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="pocketpilot.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-wallet me-2"></i>PocketPilot
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" data-page="dashboard">
+                            <i class="fas fa-chart-pie me-1"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="history">
+                            <i class="fas fa-history me-1"></i> History
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="insights">
+                            <i class="fas fa-lightbulb me-1"></i> Insights
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container my-4">
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page">
+            <!-- Salary Input Section -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card salary-card">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <h5 class="card-title mb-3">
+                                        <i class="fas fa-money-bill-wave me-2 text-success"></i>Enter Your Monthly Salary
+                                    </h5>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-rupee-sign"></i></span>
+                                        <input type="number" class="form-control" id="salary-input" placeholder="Enter your monthly salary">
+                                        <button class="btn btn-primary" type="button" id="set-salary-btn">
+                                            <i class="fas fa-check"></i> Set
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mt-3 mt-md-0">
+                                    <div class="salary-display" id="salary-display" style="display: none;">
+                                        <h4 class="text-success fw-bold">₹<span id="display-salary">0</span></h4>
+                                        <small class="text-muted">Monthly Salary</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Budget Distribution Cards -->
+            <div class="row mb-4" id="budget-cards" style="display: none;">
+                <div class="col-md-4 mb-3">
+                    <div class="card budget-card expense-card h-100">
+                        <div class="card-body text-center">
+                            <div class="budget-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <h6 class="card-subtitle mb-2">50% - Expenses</h6>
+                            <h4 class="card-title fw-bold">₹<span id="expense-budget">0</span></h4>
+                            <p class="card-text small">Used: ₹<span id="expense-used">0</span></p>
+                            <div class="progress">
+                                <div class="progress-bar bg-danger" id="expense-progress" role="progressbar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card budget-card need-card h-100">
+                        <div class="card-body text-center">
+                            <div class="budget-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <h6 class="card-subtitle mb-2">30% - Needs</h6>
+                            <h4 class="card-title fw-bold">₹<span id="need-budget">0</span></h4>
+                            <p class="card-text small">Used: ₹<span id="need-used">0</span></p>
+                            <div class="progress">
+                                <div class="progress-bar bg-warning" id="need-progress" role="progressbar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card budget-card savings-card h-100">
+                        <div class="card-body text-center">
+                            <div class="budget-icon">
+                                <i class="fas fa-piggy-bank"></i>
+                            </div>
+                            <h6 class="card-subtitle mb-2">20% - Savings</h6>
+                            <h4 class="card-title fw-bold">₹<span id="savings-budget">0</span></h4>
+                            <p class="card-text small">Remaining: ₹<span id="savings-remaining">0</span></p>
+                            <div class="progress">
+                                <div class="progress-bar bg-success" id="savings-progress" role="progressbar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Summary Cards -->
+            <div class="row mb-4">
+                <div class="col-md-3 mb-3">
+                    <div class="card summary-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <p class="text-muted mb-0 small">Salary</p>
+                                    <h5 class="fw-bold mb-0">₹<span id="summary-salary">0</span></h5>
+                                </div>
+                                <div class="summary-icon bg-success-light">
+                                    <i class="fas fa-wallet text-success"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card summary-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <p class="text-muted mb-0 small">Expenses Used</p>
+                                    <h5 class="fw-bold mb-0">₹<span id="summary-expenses">0</span></h5>
+                                </div>
+                                <div class="summary-icon bg-danger-light">
+                                    <i class="fas fa-shopping-cart text-danger"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card summary-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <p class="text-muted mb-0 small">Needs Used</p>
+                                    <h5 class="fw-bold mb-0">₹<span id="summary-needs">0</span></h5>
+                                </div>
+                                <div class="summary-icon bg-warning-light">
+                                    <i class="fas fa-home text-warning"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card summary-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <p class="text-muted mb-0 small">Savings Left</p>
+                                    <h5 class="fw-bold mb-0">₹<span id="summary-savings">0</span></h5>
+                                </div>
+                                <div class="summary-icon bg-primary-light">
+                                    <i class="fas fa-piggy-bank text-primary"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card chart-card h-100">
+                        <div class="card-header">
+                            <h6 class="mb-0"><i class="fas fa-chart-pie me-2"></i>50/30/20 Budget Split</h6>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="budgetPieChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card chart-card h-100">
+                        <div class="card-header">
+                            <h6 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Weekly Spending</h6>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="weeklyBarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card chart-card h-100">
+                        <div class="card-header">
+                            <h6 class="mb-0"><i class="fas fa-thumbs-up me-2"></i>Useful vs Not Useful</h6>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="usefulPieChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Page -->
+        <div id="history-page" class="page" style="display: none;">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas fa-history me-2"></i>Transaction History</h5>
+                    <button class="btn btn-sm btn-outline-primary" id="refresh-history">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Amount</th>
+                                    <th>Category</th>
+                                    <th>Description</th>
+                                    <th>Type</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-tbody">
+                                <!-- Transactions will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="no-transactions" class="text-center py-5" style="display: none;">
+                        <i class="fas fa-receipt text-muted" style="font-size: 4rem;"></i>
+                        <p class="text-muted mt-3">No transactions yet. Add your first transaction!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Insights Page -->
+        <div id="insights-page" class="page" style="display: none;">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card chart-card h-100">
+                        <div class="card-header">
+                            <h6 class="mb-0"><i class="fas fa-chart-pie me-2"></i>Useful vs Not Useful Spending</h6>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="insightsUsefulChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card chart-card h-100">
+                        <div class="card-header">
+                            <h6 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Spending by Category</h6>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="categoryBarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 mb-4">
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h6 class="mb-0"><i class="fas fa-chart-line me-2"></i>Monthly Spending Trends</h6>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="monthlyTrendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Insights Stats -->
+            <div class="row mt-4">
+                <div class="col-md-4 mb-3">
+                    <div class="card insight-card">
+                        <div class="card-body text-center">
+                            <i class="fas fa-thumbs-up text-success" style="font-size: 2rem;"></i>
+                            <h4 class="mt-2">₹<span id="total-useful">0</span></h4>
+                            <p class="text-muted mb-0">Total Useful Spending</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card insight-card">
+                        <div class="card-body text-center">
+                            <i class="fas fa-thumbs-down text-danger" style="font-size: 2rem;"></i>
+                            <h4 class="mt-2">₹<span id="total-not-useful">0</span></h4>
+                            <p class="text-muted mb-0">Total Not Useful Spending</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card insight-card">
+                        <div class="card-body text-center">
+                            <i class="fas fa-percentage text-primary" style="font-size: 2rem;"></i>
+                            <h4 class="mt-2"><span id="useful-percentage">0</span>%</h4>
+                            <p class="text-muted mb-0">Useful Spending Ratio</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Add Button -->
+    <button class="fab-button" data-bs-toggle="modal" data-bs-target="#transactionModal">
+        <i class="fas fa-plus"></i>
+    </button>
+
+    <!-- Transaction Modal -->
+    <div class="modal fade" id="transactionModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-gradient">
+                    <h5 class="modal-title text-white">
+                        <i class="fas fa-plus-circle me-2"></i>Add Transaction
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="transaction-form">
+                        <div class="mb-3">
+                            <label class="form-label">Amount (₹)</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-rupee-sign"></i></span>
+                                <input type="number" class="form-control" id="transaction-amount" required min="1">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+                            <select class="form-select" id="transaction-category" required>
+                                <option value="">Select Category</option>
+                                <option value="expense">Expense</option>
+                                <option value="need">Need</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-align-left"></i></span>
+                                <input type="text" class="form-control" id="transaction-description" placeholder="What did you spend on?" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Date</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                                <input type="date" class="form-control" id="transaction-date" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Time (Auto-recorded)</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-clock"></i></span>
+                                <input type="text" class="form-control" id="transaction-time" readonly>
+                            </div>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-save me-2"></i>Save Transaction
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Useful Spending Modal -->
+    <div class="modal fade" id="usefulModal" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h5 class="modal-title">
+                        <i class="fas fa-question-circle me-2"></i>Was this spending useful?
+                    </h5>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <p class="mb-4">Your transaction of <strong>₹<span id="useful-amount">0</span></strong> has been recorded.</p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <button type="button" class="btn btn-success btn-lg px-4" id="useful-yes">
+                            <i class="fas fa-thumbs-up me-2"></i>Useful
+                        </button>
+                        <button type="button" class="btn btn-danger btn-lg px-4" id="useful-no">
+                            <i class="fas fa-thumbs-down me-2"></i>Not Useful
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Transaction Modal -->
+    <div class="modal fade" id="editTransactionModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-gradient">
+                    <h5 class="modal-title text-white">
+                        <i class="fas fa-edit me-2"></i>Edit Transaction
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="edit-transaction-form">
+                        <input type="hidden" id="edit-transaction-id">
+                        <div class="mb-3">
+                            <label class="form-label">Amount (₹)</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-rupee-sign"></i></span>
+                                <input type="number" class="form-control" id="edit-transaction-amount" required min="1">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+                            <select class="form-select" id="edit-transaction-category" required>
+                                <option value="">Select Category</option>
+                                <option value="expense">Expense</option>
+                                <option value="need">Need</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-align-left"></i></span>
+                                <input type="text" class="form-control" id="edit-transaction-description" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Date</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                                <input type="date" class="form-control" id="edit-transaction-date" required>
+                            </div>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-save me-2"></i>Update Transaction
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="toast" class="toast" role="alert">
+            <div class="toast-header">
+                <i class="fas fa-bell me-2" id="toast-icon"></i>
+                <strong class="me-auto" id="toast-title">Notification</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="toast-message"></div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom JS -->
+    <script src="pocketpilot.js"></script>
+</body>
+</html>
+
