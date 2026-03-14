@@ -1,5 +1,7 @@
 {
   "projects": {
-    "default": "student-teacher-appointment-b"
-  }
+    "default": "pocketpilot-4506"
+  },
+  "targets": {},
+  "etags": {}
 }
